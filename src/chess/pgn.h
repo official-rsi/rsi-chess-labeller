@@ -193,7 +193,21 @@ class PgnReader {
     }
   }
 
+  // Two squares and the new piece of a promotion, as in UCI.
+  static bool IsUciMove(const std::string& move) {
+    auto is_square = [&](size_t i) {
+      return move[i] >= 'a' && move[i] <= 'h' && move[i + 1] >= '1' &&
+             move[i + 1] <= '8';
+    };
+    return move.size() >= 4 && is_square(0) && is_square(2) &&
+           (move.size() == 4 ||
+            (move.size() == 5 &&
+             std::string("nbrq").find(move[4]) != std::string::npos));
+  }
+
   Move SanToMove(const std::string& san, const ChessBoard& board) {
+    // Some programs write "e1g1" and "e7e8q" into their PGN files.
+    if (IsUciMove(san)) return board.ParseMove(san);
     int p = 0;
     size_t idx = 0;
     if (san[0] == 'K') {
