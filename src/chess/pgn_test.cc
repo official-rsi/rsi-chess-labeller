@@ -73,6 +73,19 @@ TEST(PgnReader, BlackBegins) {
             "e7e5 g1f3 b8c6 |d2d4 d7d5 |");
 }
 
+// Re1 and Re8 are possible only when the rook has moved in the castling.
+TEST(PgnReader, CastlingAsInUci) {
+  EXPECT_EQ(ReadMoves("[Event \"a\"]\n\n1. e2e4 e7e5 2. g1f3 b8c6 3. f1c4 f8c5 "
+                      "4. e1g1 g8f6 5. Re1 e8g8 6. a2a3 Re8 *\n"),
+            "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 e1g1 g8f6 f1e1 e8g8 a2a3 f8e8 |");
+}
+
+TEST(PgnReader, PromotionAsInUci) {
+  EXPECT_EQ(ReadMoves("[FEN \"8/P6k/8/8/8/8/8/K7 w - - 0 1\"]\n\n"
+                      "1. a7a8q Kg7 2. Qb7+ *\n"),
+            "a7a8q h7g7 a8b7 |");
+}
+
 }  // namespace lczero
 
 int main(int argc, char** argv) {
