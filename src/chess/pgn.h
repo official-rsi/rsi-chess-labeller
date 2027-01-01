@@ -139,7 +139,9 @@ class PgnReader {
             }
           }
           if (all_nums) {
-            word = word.substr(idx + 1);
+            // A move of Black can have three dots in front of it, "1...e5".
+            word.erase(0,
+                       std::min(word.find_first_not_of('.', idx), word.size()));
           }
         }
         // Pure move numbers can be skipped.
@@ -151,8 +153,7 @@ class PgnReader {
         cur_board_.ApplyMove(cur_game_.back());
         // Board ApplyMove wants mirrored for black, but outside code wants
         // normal, so mirror it back again.
-        // Check equal to 0 since we've already added the position.
-        if ((cur_game_.size() % 2) == 0) cur_game_.back().Flip();
+        if (cur_board_.flipped()) cur_game_.back().Flip();
         cur_board_.Mirror();
       }
     }
