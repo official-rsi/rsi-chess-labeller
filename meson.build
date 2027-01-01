@@ -1190,6 +1190,12 @@ if get_option('gtest')
     include_directories: includes, link_with: lc0_lib, dependencies: gtest
   ), args: '--gtest_output=xml:position.xml', timeout: 90)
 
+  test('PgnTest',
+    executable('pgn_test', 'src/chess/pgn_test.cc',
+    include_directories: includes, link_with: lc0_lib,
+    dependencies: [gtest, dependency('zlib')]
+  ), args: '--gtest_output=xml:pgn.xml', timeout: 90)
+
   test('OptionsParserTest',
     executable('optionsparser_test', 'src/utils/optionsparser_test.cc',
     include_directories: includes, link_with: lc0_lib, dependencies: gtest
