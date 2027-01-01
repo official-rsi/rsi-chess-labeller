@@ -35,6 +35,7 @@
 #include "tools/describenet.h"
 #include "tools/leela2onnx.h"
 #include "tools/onnx2leela.h"
+#include "tools/relabel.h"
 #include "utils/commandline.h"
 #include "utils/esc_codes.h"
 #include "utils/logging.h"
@@ -101,6 +102,8 @@ int main(int argc, const char** argv) {
                                 "Convert ONNX network to Leela net.");
       CommandLine::RegisterMode("describenet",
                                 "Shows details about the Leela network.");
+      CommandLine::RegisterMode("relabel",
+                                "Evaluate every position of many games.");
     }
     for (const std::string_view search_name :
          SearchManager::Get()->GetSearchNames()) {
@@ -132,6 +135,8 @@ int main(int argc, const char** argv) {
       lczero::ConvertOnnxToLeela();
     } else if (CommandLine::ConsumeCommand("describenet")) {
       lczero::DescribeNetworkCmd();
+    } else if (CommandLine::ConsumeCommand("relabel")) {
+      lczero::Relabel();
     } else {
       lczero::ChooseAndRunEngine();
     }
